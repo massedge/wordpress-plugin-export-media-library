@@ -2,7 +2,7 @@
 Contributors: andrej.pavlovic
 Tags: export media library, download media library, media library, export, download
 Requires at least: 4.7.10
-Tested up to: 6.2
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 4.0.3
 License: GPLv3
