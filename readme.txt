@@ -4,7 +4,7 @@ Tags: export media library, download media library, media library, export, downl
 Requires at least: 4.7.10
 Tested up to: 6.2
 Requires PHP: 7.4
-Stable tag: 4.0.2
+Stable tag: 4.0.3
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -30,6 +30,9 @@ Please try using the [7-Zip](https://www.7-zip.org/) extractor utility if you ar
 1. Export Media Library admin page
 
 == Changelog ==
+
+= 4.0.3 =
+* Security: users without the `edit_others_posts` capability (e.g. Authors) can now only export their own media (fixes #55)
 
 = 4.0.2 =
 * Apply Wordpress Coding Standards via PHP_CodeSniffer
