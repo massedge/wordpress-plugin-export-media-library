@@ -1,0 +1,14 @@
+{
+	"name":        "massedge/wordpress-plugin-export-media-library",
+	"description": "Wordpress plugin that allows admins to export media library files as a compressed zip archive.",
+	"version":     "4.0.5",
+	"type":        "wordpress-plugin",
+	"license":     "GPL-3.0",
+	"require": {
+		"php": "^8.3",
+		"maennchen/zipstream-php": "^3.2"
+	},
+	"autoload": {
+		"psr-4": {"": "lib/"}
+	}
+}

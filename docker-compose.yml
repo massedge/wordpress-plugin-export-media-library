@@ -3,7 +3,8 @@
 # Site: http://localhost:8080  (admin / admin)
 #
 # WP-CLI:   docker compose run --rm wpcli plugin list
-# Composer: docker compose run --rm -e COMPOSER=composer-legacy.json composer install
+# Composer (latest): docker compose run --rm composer install
+# Composer (legacy): docker compose run --rm -e COMPOSER=composer-legacy.json composer install
 # Override versions: PHP_VERSION=7.4 WP_VERSION=6.5 docker compose up -d
 
 x-wp-env: &wp-env
