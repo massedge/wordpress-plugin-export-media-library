@@ -100,7 +100,7 @@ class API {
 
 					case self::FOLDER_STRUCTURE_FLAT:
 					default:
-						$file     = basename( $attachmentPath, PATHINFO_BASENAME );
+						$file     = basename( $attachmentPath );
 						$filename = pathinfo( $file, PATHINFO_FILENAME );
 						$ext      = pathinfo( $file, PATHINFO_EXTENSION );
 
