@@ -4,6 +4,9 @@
 	"version":     "4.0.5",
 	"type":        "wordpress-plugin",
 	"license":     "GPL-3.0",
+	"config": {
+		"vendor-dir": "vendor-legacy"
+	},
 	"require": {
 		"php": ">=7.4",
 		"maennchen/zipstream-php": "2.2.*"
