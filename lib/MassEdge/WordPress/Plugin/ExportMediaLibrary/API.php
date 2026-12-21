@@ -77,6 +77,7 @@ class API {
 		$attachmentIds = $query->query( $options['query_args'] );
 
 		$flatFilenames = array();
+		$uploadPrefix  = trailingslashit( wp_normalize_path( $options['upload_basedir'] ) );
 
 		foreach ( $attachmentIds as $attachmentId ) {
 			$attachmentPath = get_attached_file( $attachmentId );
@@ -84,17 +85,12 @@ class API {
 			if ( $attachmentPath ) {
 				switch ( $options['folder_structure'] ) {
 					case self::FOLDER_STRUCTURE_NESTED:
-						// check if attachment in upload folder
-						if ( substr( $attachmentPath, 0, strlen( $options['upload_basedir'] ) ) === $options['upload_basedir'] ) {
-							$file = substr( $attachmentPath, strlen( $options['upload_basedir'] ) + 1 );
+						// Match the complete directory, including its separator.
+						$normalizedPath = wp_normalize_path( $attachmentPath );
+						if ( 0 === strpos( $normalizedPath, $uploadPrefix ) ) {
+							$file = substr( $normalizedPath, strlen( $uploadPrefix ) );
 						} else {
-							if ( 0 === strpos( $attachmentPath, '/' ) ) {
-								$file = substr( $attachmentPath, 1 );
-							} elseif ( preg_match( '|^.:\\\|', $attachmentPath ) ) {
-								$file = substr( $attachmentPath, 3 );
-							} else {
-								$file = $attachmentPath;
-							}
+							$file = preg_replace( '|^(?:[A-Za-z]:)?/|', '', $normalizedPath );
 						}
 						break;
 
