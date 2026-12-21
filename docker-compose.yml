@@ -3,7 +3,8 @@
 # Site: http://localhost:8080  (admin / admin)
 #
 # WP-CLI:   docker compose run --rm wpcli plugin list
-# Composer: docker compose run --rm composer install
+# Composer (latest): docker compose run --rm composer install
+# Composer (legacy): docker compose run --rm -e COMPOSER=composer-legacy.json composer install
 # Override versions: PHP_VERSION=7.4 WP_VERSION=6.5 docker compose up -d
 
 x-wp-env: &wp-env
@@ -32,7 +33,7 @@ services:
       retries: 20
 
   wordpress:
-    image: wordpress:${WP_VERSION:+${WP_VERSION}-}php${PHP_VERSION:-8.2}-apache
+    image: wordpress:${WP_VERSION:+${WP_VERSION}-}php${PHP_VERSION:-8.3}-apache
     depends_on:
       db:
         condition: service_healthy
@@ -49,7 +50,7 @@ services:
 
   # One-shot: installs WordPress and activates the plugin.
   setup:
-    image: wordpress:cli-php${PHP_VERSION:-8.2}
+    image: wordpress:cli-php${PHP_VERSION:-8.3}
     depends_on:
       - wordpress
     restart: "no"
@@ -66,7 +67,7 @@ services:
         wp plugin activate export-media-library
 
   wpcli:
-    image: wordpress:cli-php${PHP_VERSION:-8.2}
+    image: wordpress:cli-php${PHP_VERSION:-8.3}
     profiles: ["tools"]
     user: "33:33"
     environment: *wp-env
