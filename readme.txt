@@ -4,7 +4,7 @@ Tags: export media library, download media library, media library, export, downl
 Requires at least: 4.7.10
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 4.0.4
+Stable tag: 4.0.5
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -30,6 +30,9 @@ Please try using the [7-Zip](https://www.7-zip.org/) extractor utility if you ar
 1. Export Media Library admin page
 
 == Changelog ==
+
+= 4.0.5 =
+* Fixed uploads directory matching in nested exports
 
 = 4.0.4 =
 * Fixed flat exports losing a trailing number in filenames
