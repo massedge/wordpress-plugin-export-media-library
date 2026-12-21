@@ -3,7 +3,7 @@
 Plugin Name: Export Media Library
 Plugin URI: https://github.com/massedge/wordpress-plugin-export-media-library
 Description: Allows admins to export media library files as a compressed zip archive.
-Version: 4.0.5
+Version: 5.0.0
 Requires at least: 5.2
 Requires PHP: 7.4
 Author: Mass Edge Technologies Inc.

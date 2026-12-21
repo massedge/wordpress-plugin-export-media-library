@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "cd4bf16df852aee51ba2142ba749444a",
+    "content-hash": "998001fe7f599dbe6d9b0aead93ec503",
     "packages": [
         {
             "name": "maennchen/zipstream-php",
