@@ -2,11 +2,8 @@
 
 namespace MassEdge\WordPress\Plugin\ExportMediaLibrary;
 
-use ZipStream\ZipStream;
-use ZipStream\File as ZipFile;
-use ZipStream\Option\Archive as ArchiveOptions;
-use ZipStream\Option\File as FileOptions;
-use ZipStream\Option\Method as MethodOptions;
+use MassEdge\WordPress\Plugin\ExportMediaLibrary\ZipStream\Adapter;
+use MassEdge\WordPress\Plugin\ExportMediaLibrary\ZipStream\LegacyAdapter;
 
 class API {
 	const FOLDER_STRUCTURE_NESTED = 'nested';
@@ -53,11 +50,6 @@ class API {
 			$options['root_path'] = rtrim( $options['root_path'], '/\\' );
 		}
 
-		// compression method
-		$compressionMethod = new MethodOptions(
-			( $options['compress'] ) ? MethodOptions::DEFLATE : MethodOptions::STORE
-		);
-
 		// clear output buffers
 		if ( $options['purge_output_buffers'] ) {
 			while ( ob_get_level() ) {
@@ -67,11 +59,8 @@ class API {
 			}
 		}
 
-		// create a new zipstream object
-		$archiveOptions = new ArchiveOptions();
-		$archiveOptions->setSendHttpHeaders( true );
-		$archiveOptions->setFlushOutput( true );
-		$zip = new ZipStream( $options['filename'], $archiveOptions );
+		$zipStreamAdapter = self::createZipStreamAdapter();
+		$zip = $zipStreamAdapter->create( $options['filename'], $options['compress'] );
 
 		$query         = new \WP_Query();
 		$attachmentIds = $query->query( $options['query_args'] );
@@ -138,18 +127,13 @@ class API {
 				continue;
 			}
 
-			$fileOptions = new FileOptions();
-			$fileOptions->defaultTo( $archiveOptions );
-			if ( ! $options['compress'] ) {
-				$fileOptions->setMethod( $compressionMethod );
-			}
-			if ( ! empty( $result['options']['time'] ) ) {
-				$date = new \DateTime( '@' . $result['options']['time'] );
-				$fileOptions->setTime( $date );
-			}
-
 			try {
-				$zip->addFileFromPath( $result['name'], $result['path'], $fileOptions );
+				$zipStreamAdapter->addFile(
+					$zip,
+					$result['name'],
+					$result['path'],
+					isset( $result['options']['time'] ) ? $result['options']['time'] : null
+				);
 			} catch ( \Exception $ex ) {
 				$options['add_attachment_failed_callback'](
 					array(
@@ -168,22 +152,27 @@ class API {
 		// give opportunity to add extra files before finishing the stream
 		$options['add_extra_files_callback'](
 			array(
-				'add_file_callback' => function( $name, $path, array $options = array() ) use ( $zip, $archiveOptions, $compressionMethod ) {
-					$fileOptions = new FileOptions();
-					$fileOptions->defaultTo( $archiveOptions );
-					$fileOptions->setMethod( $compressionMethod );
-					if ( ! empty( $options['time'] ) ) {
-						$date = new \DateTime( '@' . $options['time'] );
-						$fileOptions->setTime( $date );
-					}
-
-					$zip->addFileFromPath( $name, $path, $fileOptions );
+				'add_file_callback' => function( $name, $path, array $fileOptions = array() ) use ( $zip, $zipStreamAdapter ) {
+					$zipStreamAdapter->addFile(
+						$zip,
+						$name,
+						$path,
+						isset( $fileOptions['time'] ) ? $fileOptions['time'] : null
+					);
 				},
 			)
 		);
 
 		// finish the zip stream
-		$zip->finish();
+		$zipStreamAdapter->finish( $zip );
+	}
+
+	private static function createZipStreamAdapter() {
+		if ( class_exists( 'ZipStream\\Option\\Archive' ) ) {
+			return new LegacyAdapter();
+		}
+
+		return new Adapter();
 	}
 
 	private static function getUploadBasedir() {
