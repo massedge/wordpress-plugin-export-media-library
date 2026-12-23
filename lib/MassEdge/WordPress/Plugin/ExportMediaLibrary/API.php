@@ -91,7 +91,7 @@ class API {
 
 						// append a number to file name, of another with same name is already present
 						for ( $i = 0; in_array( $file, $flatFilenames, true ); $i++ ) {
-							$file = $filename . $i . ( ( null !== $ext ) ? '.' . $ext : '' );
+							$file = $filename . $i . ( ( '' !== $ext ) ? '.' . $ext : '' );
 						}
 
 						// keep track of file name, so another file doesn't over write it
